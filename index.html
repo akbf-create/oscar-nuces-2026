@@ -229,6 +229,34 @@ function revealBallot(){
 movie.onended=revealBallot;
 movie.onerror=revealBallot;
 find('#skip').onclick=revealBallot;
+const endpoint='https://script.google.com/macros/s/AKfycbyxXyFh03Qoji6-6OqnoX09r3AVpPnXg7iYTb6xTOHdV5rc114EzNIi4ZrrdA4eQU0S/exec';
+const kinds=['Oscar','Memoria','Correio','Musica'];
+const questions=[
+  [
+    ['SOS Metodologia','Quem transformou uma dúvida de pesquisa em um plano que dava para executar?'],
+    ['Melhor comédia científica','Quem salvou a reunião com uma piada na hora certa?'],
+    ['Coautoria de milhões','Que dupla você escalaria para escrever um artigo até amanhã?'],
+    ['Acolhimento de ouro','Quem fez você se sentir parte do NUCES?'],
+    ['Detetive do PubMed','Quem sempre acha o artigo que ninguém conseguia encontrar?'],
+    ['Bastidores da ciência','Quem organizou prazos, arquivos e planilhas para o projeto sair do papel?']
+  ],
+  [
+    ['A cena do ano','Dê um título e conte em duas ou três frases o que aconteceu.','long'],
+    ['Foto ou vídeo','Link opcional. Compartilhe apenas com autorização de quem aparece.','url'],
+    ['Podemos exibir na festa?','','select']
+  ],
+  [['Para alguém do núcleo','O bilhete poderá ser lido na festa. Evite detalhes que revelem quem escreveu.','long']],
+  [['Qual música vai levantar o NUCES?','Escreva o título e o artista.']]
+];
+const entry=find('#entry');
+const statusText=find('#status');
+const drafts={};
+let pending=null;
+const send=find('#send');
+function fields(){return [...entry.querySelectorAll('input,select,textarea')]}
+function saveDraft(){
+  drafts[selected]=fields().map(input=>input.value);
+}
 find('#openForm').onclick=()=>{
   find('#stage h2').textContent=activities[selected][0];
   find('#instruction').textContent=selected===0?'Indique pelo menos uma pessoa. Você pode pular categorias. O voto é sem assinatura.':'Cada participação é enviada separadamente.';
