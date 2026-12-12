@@ -454,7 +454,7 @@ function saveDraft(){
 find('#openForm').onclick=()=>{
   if(!quietMode && music.paused)setMusic(true);
   find('#stage h2').textContent=activities[selected][0];
-  find('#instruction').textContent=selected===0?'Indique pelo menos uma pessoa. Você pode pular categorias. O voto é sem assinatura.':'Cada participação é enviada separadamente.';
+  find('#instruction').textContent=selected===0?'Indique pelo menos uma pessoa. Você pode pular categorias. O voto é sem assinatura.':selected===1?'Que momento de 2026 merece um replay na nossa festa? Pode ser a reunião que terminou em gargalhada, o perrengue no congresso que virou piada interna ou a alegria de ver um trabalho aceito. Vale também aquele gesto de cuidado de alguém do NUCES que fez diferença no seu dia.':'Cada participação é enviada separadamente.';
   statusText.textContent='';
   const container=find('#fields');
   container.replaceChildren();
