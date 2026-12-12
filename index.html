@@ -263,7 +263,13 @@ body main #intro .edition{font-size:clamp(18px,2.4vw,34px);color:#f5e6d3;letter-
 #lobby nav{max-width:790px;margin-inline:auto}
 #lobby .stationery{padding:0;margin:60px auto 36px}
 .stationery:before,.stationery:after{display:none}
-#lobby .stationery .notes{position:relative;mask:none;border-radius:2px;padding:4% 5%;box-shadow:0 14px 30px #16000055,inset 0 0 0 6px #f7eedf,inset 0 0 0 7px #bd945c90}
+#lobby .stationery .notes{position:relative;border-radius:0;padding:4% 5%;box-shadow:inset 0 0 0 11px #f7eedf,inset 0 0 0 12px #bd945c80;
+--step:clamp(15px,2.2vw,26px);--cut:clamp(3.5px,.5vw,6px);
+mask:radial-gradient(circle at left,transparent var(--cut),black calc(var(--cut) + .8px)) left/100% var(--step) no-repeat round,
+radial-gradient(circle at right,transparent var(--cut),black calc(var(--cut) + .8px)) right/100% var(--step) no-repeat round,
+radial-gradient(circle at top,transparent var(--cut),black calc(var(--cut) + .8px)) top/var(--step) 100% round no-repeat,
+radial-gradient(circle at bottom,transparent var(--cut),black calc(var(--cut) + .8px)) bottom/var(--step) 100% round no-repeat;
+-webkit-mask-composite:source-in;mask-composite:intersect}
 #lobby .notes .stamp{position:absolute;width:17%;top:4%;right:2%;left:auto;transform:none}
 #lobby .notes h3{font-size:clamp(28px,6.5vw,78px);line-height:1.15;margin:0 auto 1.4%;width:76%}
 #lobby .notes .date{font-size:clamp(14px,2.2vw,25px);line-height:1.35}
