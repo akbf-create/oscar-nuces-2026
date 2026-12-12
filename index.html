@@ -282,6 +282,7 @@ radial-gradient(circle at bottom,transparent var(--cut),black calc(var(--cut) + 
 .stationery details p{text-align:left;max-width:680px;font-size:15px;color:#fff2d9}
 .stationery .kara{font-size:clamp(14px,1.5vw,17px);max-width:680px;line-height:1.6}
 @media(max-width:600px){#lobby .stationery .notes{padding:6% 5% 5%}#lobby .notes h3{margin-left:0;width:85%;font-size:7.5vw}#lobby .notes .memo{line-height:1.3;gap:4%}#lobby .notes .memo>div{line-height:1.4}#lobby .stationery{margin-top:35px}#lobby .notes .stamp{width:19%;right:1%}}
+#instruction{white-space:pre-line;line-height:1.6;text-align:left}
 </style>
 
 
@@ -454,7 +455,12 @@ function saveDraft(){
 find('#openForm').onclick=()=>{
   if(!quietMode && music.paused)setMusic(true);
   find('#stage h2').textContent=activities[selected][0];
-  find('#instruction').textContent=selected===0?'Indique pelo menos uma pessoa. Você pode pular categorias. O voto é sem assinatura.':selected===1?'Que momento de 2026 merece um replay na nossa festa? Pode ser a reunião que terminou em gargalhada, o perrengue no congresso que virou piada interna ou a alegria de ver um trabalho aceito. Vale também aquele gesto de cuidado de alguém do NUCES que fez diferença no seu dia.':'Cada participação é enviada separadamente.';
+  find('#instruction').textContent=[
+    "Quem merece uma estatueta pelo que fez no NUCES em 2026? Pense em quem salvou a análise na véspera do prazo, arrancou risadas numa reunião ou fez questão de acolher quem estava chegando.\n\nIndique pelo menos uma pessoa. Na categoria Coautoria de milhões, vale uma dupla. Você pode pular categorias. Vote uma única vez, sem assinar.",
+    "Que momento de 2026 merece um replay na nossa festa? Pode ser a reunião que terminou em gargalhada, o perrengue no congresso que virou piada interna ou a alegria de ver um trabalho aceito. Vale também aquele gesto de cuidado de alguém do NUCES que fez diferença no seu dia.",
+    "Tem alguém no NUCES a quem você queria ter agradecido com mais calma? Pode ser quem ensaiou sua apresentação com você, dividiu o café depois de uma reunião longa ou mandou aquele “vai dar certo” antes da banca.\n\nComece pelo nome de quem vai receber o bilhete e conte o que esse gesto significou pra você.",
+    "Se o NUCES inteiro pegasse o microfone agora, qual música você escolheria? Vale o clássico que todo mundo canta fora do tom, o hit que marcou a viagem pro congresso ou aquela que você já combinou de cantar em dupla.\n\nMande uma música por vez. Se quiser pedir outra, é só voltar ao menu."
+][selected];
   statusText.textContent='';
   const container=find('#fields');
   container.replaceChildren();
