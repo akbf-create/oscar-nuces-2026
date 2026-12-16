@@ -85,3 +85,4 @@ h1,h2{font-family:'Playfair Display',Georgia,serif}h1{font-size:clamp(50px,6vw,7
   .bingo-card header{margin-bottom:1mm;border-bottom:1.2pt solid #d5a64d}
   .bingo-card .free-cell{background:#f4e2bd!important;-webkit-print-color-adjust:exact;print-color-adjust:exact}
 }
+[hidden]{display:none!important}
