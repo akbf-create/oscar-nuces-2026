@@ -86,3 +86,5 @@ h1,h2{font-family:'Playfair Display',Georgia,serif}h1{font-size:clamp(50px,6vw,7
   .bingo-card .free-cell{background:#f4e2bd!important;-webkit-print-color-adjust:exact;print-color-adjust:exact}
 }
 [hidden]{display:none!important}
+.hero-art::before{inset:0}
+@media(max-width:850px){.hero-copy::after{display:none}}
