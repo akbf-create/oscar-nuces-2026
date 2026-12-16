@@ -53,3 +53,35 @@ h1,h2{font-family:'Playfair Display',Georgia,serif}h1{font-size:clamp(50px,6vw,7
   .free-cell span{font-size:19pt}.free-cell strong{font-size:9pt}
   .bingo-card footer{height:8mm;align-items:center;padding:0;flex:none;font-size:6pt}
 }
+
+/* Enfeites de Natal tropical: mantidos nas bordas para preservar a leitura. */
+.site-header{position:relative}
+.site-header::after{content:"";position:absolute;left:0;right:0;bottom:1px;height:5px;background:radial-gradient(circle,#b54238 2px,transparent 2.5px) 0 0/28px 5px,radial-gradient(circle,#dfb45f 2px,transparent 2.5px) 14px 0/28px 5px;opacity:.85;pointer-events:none}
+.eyebrow::before{content:"✦";color:#d7ab56;margin-right:10px;letter-spacing:0}
+.hero{position:relative}
+.hero-copy{position:relative;z-index:2}
+.hero-copy::after{content:"✳";position:absolute;left:-29px;top:31px;color:#d4a951;font-size:17px}
+.hero-art::before{content:"";position:absolute;inset:-41px;background:url('ornamentos.svg') center/contain no-repeat;pointer-events:none;z-index:1}
+.hero-art .mini-card{z-index:2}
+.hero-art .art-badge,.hero-art .art-star{z-index:3}
+.stats-band{background-image:radial-gradient(circle at 12px 12px,#ffffff13 1.5px,transparent 2px),radial-gradient(circle at 39px 31px,#e9bd6730 1.5px,transparent 2px);background-size:56px 44px}
+.section-heading h2::after{content:"✦";display:inline-block;margin-left:15px;color:var(--gold);font-family:Georgia,serif;font-size:.43em;vertical-align:middle}
+.draw-stage{position:relative;background-image:radial-gradient(circle at 84% 30%,#ffffff0b 0 3px,transparent 4px),radial-gradient(circle at 17% 75%,#e9bd6713 0 2px,transparent 3px),linear-gradient(145deg,#17463b,#0d2e27);background-size:76px 68px,63px 58px,auto}
+.draw-stage::before{content:"";position:absolute;left:0;right:0;top:0;height:9px;background:repeating-linear-gradient(90deg,#a63b33 0 47px,#e8b95f 47px 58px,#285e4c 58px 105px);pointer-events:none}
+.stage-sparkle{filter:drop-shadow(0 0 11px #e9bd6770)}
+.draw-sidebar{border-top:5px solid var(--red)}
+.paper-section{background-image:radial-gradient(circle at 30px 30px,#d4bc8645 1px,transparent 2px),radial-gradient(circle at 55px 70px,#afc5ae55 1px,transparent 2px);background-size:110px 110px}
+.print-panel{position:relative;overflow:hidden;border-top:5px solid var(--gold)}
+.print-panel::after{content:"✦  ✳  ✦";position:absolute;right:245px;top:12px;color:#cba25d;font-size:17px;letter-spacing:10px;opacity:.5;pointer-events:none}
+.bingo-card{position:relative;border-color:#a73f37;outline:3px solid #d9b968;outline-offset:-8px}
+.bingo-card header{border-bottom:2px solid #e9bd67;margin-bottom:8px}
+.bingo-card .card-title strong{color:#a73f37}
+.bingo-card .card-mark{color:#d5a64d}
+.bingo-card .free-cell{background:#f4e2bd}
+.bingo-card footer::before{content:"✦";color:#b13e37;margin-right:2px}
+@media(max-width:600px){.hero-art::before{inset:-18px}.hero-copy::after{display:none}.print-panel::after{display:none}.site-header::after{bottom:-4px}}
+@media print{
+  .bingo-card{outline:1pt solid #d5a64d;outline-offset:-2.3mm;border:1.3pt solid #a73f37}
+  .bingo-card header{margin-bottom:1mm;border-bottom:1.2pt solid #d5a64d}
+  .bingo-card .free-cell{background:#f4e2bd!important;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+}
