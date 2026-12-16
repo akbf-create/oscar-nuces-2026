@@ -1,0 +1,121 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#123b32">
+  <title>Bingo de Natal • NUCES UFPB</title>
+  <link rel="stylesheet" href="styles.css">
+  <script defer src="conteudo.js"></script>
+  <script defer src="app.js"></script>
+</head>
+<body>
+  <div class="topline" aria-hidden="true"></div>
+  <header class="site-header">
+    <a class="brand" href="#inicio" aria-label="Início do Bingo de Natal NUCES">
+      <span class="brand-mark" aria-hidden="true">✦</span>
+      <span><strong>NUCES</strong><small>UFPB · Natal 2026</small></span>
+    </a>
+    <nav aria-label="Navegação principal">
+      <a href="#sorteio">Sorteador</a>
+      <a href="#cartelas">Cartelas</a>
+      <a href="#regras">Como jogar</a>
+    </nav>
+  </header>
+
+  <main>
+    <section id="inicio" class="hero wrap">
+      <div class="hero-copy">
+        <p class="eyebrow">Confraternização 2026 · 50 participantes</p>
+        <h1>Ciência, cuidado e um pouco de <em>sorte.</em></h1>
+        <p class="lead">Bingo de Natal do NUCES com frases de pesquisa e perguntas de farmácia. Quem conduz sorteia na tela; cada pessoa marca a resposta em sua cartela impressa.</p>
+        <div class="hero-actions">
+          <a class="button primary" href="#sorteio">Abrir sorteador <span aria-hidden="true">↗</span></a>
+          <a class="button secondary" href="#cartelas">Preparar 100 cartelas</a>
+        </div>
+      </div>
+      <div class="hero-art" aria-hidden="true">
+        <div class="orbit orbit-one"></div><div class="orbit orbit-two"></div>
+        <div class="art-badge">NATAL<br><b>NUCES</b><br>2026</div>
+        <div class="art-star star-one">✳</div><div class="art-star star-two">✦</div>
+        <div class="mini-card">
+          <span>F</span><span>A</span><span>R</span><span>M</span><span>A</span>
+          <span>✦</span><span>✦</span><span>✦</span><span>✦</span><span>✦</span>
+          <span>✦</span><span>✦</span><span class="mini-gold">★</span><span>✦</span><span>✦</span>
+          <span>✦</span><span>✦</span><span>✦</span><span>✦</span><span>✦</span>
+          <span>✦</span><span>✦</span><span>✦</span><span>✦</span><span>✦</span>
+        </div>
+      </div>
+    </section>
+
+    <section class="stats-band" aria-label="Resumo do jogo">
+      <div class="wrap stats-inner">
+        <div><strong>100</strong><span>cartelas numeradas</span></div>
+        <div><strong>5 × 5</strong><span>respostas por cartela</span></div>
+        <div><strong id="countItems">—</strong><span>chamadas no sorteio</span></div>
+      </div>
+    </section>
+
+    <section id="sorteio" class="section wrap">
+      <div class="section-heading">
+        <div><p class="eyebrow">Para quem vai conduzir</p><h2>O sorteio</h2></div>
+        <p>As chamadas saem sem repetição. Nas perguntas, revele a resposta depois de dar tempo para o grupo pensar.</p>
+      </div>
+      <div class="draw-layout">
+        <div class="draw-stage" aria-live="polite">
+          <div class="draw-top"><span class="live-dot"></span><span id="drawType">Prontos para começar</span><span id="drawNumber">00 / 00</span></div>
+          <div class="draw-content">
+            <span class="stage-sparkle" aria-hidden="true">✳</span>
+            <p id="drawPrompt" class="draw-prompt">A primeira chamada está a um clique.</p>
+            <div id="answerBox" class="answer-box" hidden><span>Resposta para marcar</span><strong id="drawAnswer"></strong></div>
+          </div>
+          <div class="draw-actions">
+            <button id="drawButton" class="button gold" type="button">Sortear chamada <span aria-hidden="true">→</span></button>
+            <button id="revealButton" class="button ghost" type="button" hidden>Mostrar resposta</button>
+          </div>
+        </div>
+        <aside class="draw-sidebar">
+          <div class="sidebar-title"><h3>Histórico</h3><span id="historyCount">0 sorteadas</span></div>
+          <ol id="historyList" class="history-list"><li class="empty-history">As chamadas aparecerão aqui.</li></ol>
+          <div class="sidebar-actions">
+            <button id="undoButton" type="button" disabled>Desfazer última</button>
+            <button id="resetButton" type="button" class="danger-link">Reiniciar sorteio</button>
+          </div>
+        </aside>
+      </div>
+    </section>
+
+    <section id="cartelas" class="section paper-section">
+      <div class="wrap">
+        <div class="section-heading">
+          <div><p class="eyebrow">Para distribuir na festa</p><h2>100 cartelas únicas</h2></div>
+          <p>Duas cartelas por folha A4. Imprima todas antes do evento e entregue uma folha para cada pessoa.</p>
+        </div>
+        <div class="print-panel">
+          <div class="print-panel-copy">
+            <span class="panel-icon" aria-hidden="true">▦</span>
+            <div><h3>Prontas para imprimir</h3><p>50 folhas A4 em orientação paisagem, com duas cartelas para cada participante. Cada cartela tem um número para facilitar a conferência.</p></div>
+          </div>
+          <button id="printButton" class="button primary" type="button">Imprimir cartelas <span aria-hidden="true">↗</span></button>
+        </div>
+        <div class="sample-label">Prévia da cartela 01</div>
+        <div id="sampleCard" class="sample-frame"></div>
+      </div>
+    </section>
+
+    <section id="regras" class="section wrap rules-section">
+      <div class="section-heading"><div><p class="eyebrow">Um jogo simples</p><h2>Como jogar</h2></div></div>
+      <div class="rules-grid">
+        <article><span>01</span><h3>Distribua</h3><p>Entregue uma folha com duas cartelas para cada participante. O centro é livre.</p></article>
+        <article><span>02</span><h3>Sorteie</h3><p>Leia a frase ou pergunta em voz alta. Nas perguntas, mostre a resposta depois que o grupo tentar responder.</p></article>
+        <article><span>03</span><h3>Marque</h3><p>Quem tiver a frase ou a resposta exata na cartela marca o quadrinho.</p></article>
+        <article><span>04</span><h3>Grite bingo!</h3><p>Ganha quem completar primeiro uma linha horizontal, vertical ou diagonal. Confira pelos itens já sorteados.</p></article>
+      </div>
+      <p class="rules-note">Dica: projete esta página durante o sorteio. O progresso fica salvo neste navegador; se mudar de aparelho, o histórico não acompanha.</p>
+    </section>
+  </main>
+
+  <footer class="site-footer"><div class="wrap"><strong>✦ NUCES · UFPB</strong><span>Feito para celebrar quem pesquisa e cuida.</span></div></footer>
+  <div id="printSheets" aria-hidden="true"></div>
+</body>
+</html>
