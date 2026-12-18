@@ -121,8 +121,8 @@
   function renderCards() {
     $("sampleCard").innerHTML = cardHtml(1);
     const sheets = [];
-    for (let number = 1; number <= TOTAL_CARTELAS; number += 2) {
-      sheets.push(`<section class="print-sheet">${cardHtml(number)}${cardHtml(number + 1)}</section>`);
+    for (let number = 1; number <= TOTAL_CARTELAS; number += 4) {
+      sheets.push(`<section class="print-sheet">${cardHtml(number)}${cardHtml(number + 1)}${cardHtml(number + 2)}${cardHtml(number + 3)}</section>`);
     }
     $("printSheets").innerHTML = sheets.join("");
   }

@@ -37,21 +37,21 @@ h1,h2{font-family:'Playfair Display',Georgia,serif}h1{font-size:clamp(50px,6vw,7
 @media(max-width:850px){.hero{grid-template-columns:1fr;padding-top:45px}.hero-art{min-height:350px}.mini-card{width:240px}.draw-layout{grid-template-columns:1fr}.draw-sidebar{min-height:260px}.history-list{max-height:240px}.rules-grid{grid-template-columns:repeat(2,1fr)}}
 @media(max-width:600px){.wrap,.site-header{width:min(100% - 30px,1180px)}.site-header{align-items:flex-start}.site-header nav{gap:10px;flex-wrap:wrap;justify-content:flex-end;font-size:11px;max-width:210px}.brand strong{font-size:14px}.brand small{font-size:9px}.hero{gap:15px;min-height:0;padding-bottom:60px}h1{font-size:49px}.lead{font-size:16px}.hero-art{min-height:300px}.art-badge{top:10px;right:10px;transform:scale(.75) rotate(10deg)}.stats-inner{padding:15px 0}.stats-inner>div{display:block;text-align:center;padding:0 6px}.stats-inner strong{display:block;font-size:25px}.stats-inner span{font-size:10px}.section{padding-top:70px;padding-bottom:75px}.section-heading{display:block}.section-heading>p{margin-top:15px}.draw-stage{min-height:425px}.draw-content{padding:30px 25px}.draw-actions{padding:0 25px 25px}.draw-prompt{font-size:31px}.draw-sidebar{padding:20px}.print-panel{align-items:stretch;flex-direction:column}.sample-frame .card-cell{min-height:57px;font-size:8px}.sample-frame .bingo-card{padding:7px}.sample-frame .card-title strong{font-size:12px}.sample-frame .card-title small,.sample-frame .card-number{font-size:7px}.sample-frame .bingo-card footer{font-size:6px}.rules-grid{grid-template-columns:1fr 1fr;gap:9px}.rules-grid article{padding:15px}.rules-grid article span{margin-bottom:13px}.rules-grid h3{font-size:19px}.rules-grid p{font-size:12px}.site-footer .wrap{display:block}.site-footer span{display:block;margin-top:7px}}
 
-@page{size:A4 landscape;margin:10mm}
+@page{size:A4 portrait;margin:8mm}
 @media print{
   html,body{background:#fff!important;margin:0!important;padding:0!important;color:#000!important}
   .topline,.site-header,main,.site-footer{display:none!important}
   #printSheets{display:block!important}
-  .print-sheet{width:277mm;height:190mm;display:grid;grid-template-columns:1fr 1fr;gap:5mm;break-after:page;page-break-after:always}
+  .print-sheet{width:194mm;height:281mm;display:grid;grid-template-columns:1fr 1fr;grid-template-rows:1fr 1fr;gap:4mm;break-after:page;page-break-after:always}
   .print-sheet:last-child{break-after:auto;page-break-after:auto}
-  .bingo-card{width:136mm;height:190mm;padding:3mm;border:1.3pt solid #123b32;border-radius:0;box-shadow:none;display:flex;flex-direction:column;break-inside:avoid;page-break-inside:avoid}
-  .bingo-card header{height:19mm;padding-bottom:2mm;flex:none}
-  .card-title{gap:2mm}.card-mark{font-size:21pt}.card-title strong{font-size:13pt}.card-title small{font-size:7pt}.card-number{font-size:8pt}
+  .bingo-card{width:95mm;height:138.5mm;padding:2mm;border:1.3pt solid #123b32;border-radius:0;box-shadow:none;display:flex;flex-direction:column;break-inside:avoid;page-break-inside:avoid}
+  .bingo-card header{height:15mm;padding-bottom:1.5mm;flex:none}
+  .card-title{gap:1.5mm}.card-mark{font-size:16pt}.card-title strong{font-size:10pt}.card-title small{font-size:5.5pt}.card-number{font-size:6.5pt}
   .card-grid{flex:1;grid-template-rows:repeat(5,minmax(0,1fr))}
-  .card-cell{min-height:0;padding:1mm .5mm;font-size:8.5pt;line-height:1.12;overflow-wrap:anywhere}
+  .card-cell{min-height:0;padding:.6mm .3mm;font-size:6.5pt;line-height:1.08;overflow-wrap:anywhere}
   .free-cell{background:#f6e9d0!important;-webkit-print-color-adjust:exact;print-color-adjust:exact}
-  .free-cell span{font-size:19pt}.free-cell strong{font-size:9pt}
-  .bingo-card footer{height:8mm;align-items:center;padding:0;flex:none;font-size:6pt}
+  .free-cell span{font-size:15pt}.free-cell strong{font-size:7pt}
+  .bingo-card footer{height:6mm;align-items:center;padding:0;flex:none;font-size:4.5pt}
 }
 
 /* Enfeites de Natal tropical: mantidos nas bordas para preservar a leitura. */
